@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding invitation studio</title>
+<meta name="claude:search" content="A studio for making animated digital wedding invitations for clients. Pick one of six illustrated designs, edit the couple, schedule, photos and RSVP questions with a live phone preview, then download the invitation as a web page. It also tracks guests, replies, meals and table seating.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0b15);--ink:light-dark(#3d0f26,#fbe8ec);--band:light-dark(#f6b9c4,#5e1a39);--soft:light-dark(#fdebee,#34152a);--line:light-dark(#d9a9b5,#7b4660);--ac:light-dark(#c9281f,#ff8a78);--onac:light-dark(#fff,#2b0a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:27px}h3{font-size:20px}p{margin:0}
+.band{background:var(--band)}.in{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+button,.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--ink);border-radius:8px;background:none;color:inherit;font:600 15px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.go{background:var(--ac);border-color:var(--ac);color:var(--onac)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label small{font-weight:400;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif}
+input[type=color]{padding:4px;width:72px}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:22px 16px}
+.pick{display:block;width:100%;padding:0;border:0;text-align:left;font-size:16px}
+.th{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px #0003;margin-bottom:9px;pointer-events:none}
+.pick[aria-pressed=true] .th{outline:4px solid var(--ac);outline-offset:3px}.pick small{display:block;font-weight:400;font-size:14px}
+.note{background:var(--soft);padding:12px 14px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tabs{display:flex;overflow-x:auto;gap:4px}.tabs button{flex:none;border:0;border-radius:8px 8px 0 0;padding:8px 14px}.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+.work{display:grid;gap:36px;padding-block:26px 110px}.pane{display:grid;gap:18px;align-content:start}
+.phone{display:none;grid-template-rows:minmax(0,1fr) auto;gap:12px}.phone.show{display:grid;position:fixed;inset:0;z-index:20;background:var(--bg);gap:0}
+.phone .row{padding:10px 16px;justify-content:center}.fab{position:fixed;right:16px;bottom:18px;z-index:10;box-shadow:0 6px 16px #0005}
+@media(min-width:860px){.work.split{grid-template-columns:minmax(0,1fr) 380px}.phone,.phone.show{display:grid;position:sticky;inset:auto;top:16px;height:min(820px,calc(100vh - 32px));background:none}.scrn{border:9px solid #2a0c1a;border-radius:38px;overflow:hidden}.fab,.shut{display:none}}
+.scrn{height:100%;min-height:0}
+.item{display:grid;gap:12px;padding:16px;background:var(--soft);border-radius:12px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,120px);gap:10px}.ph img{width:120px;height:120px;object-fit:cover;border-radius:8px;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--band);border-radius:12px;padding:18px}.stats b{display:block;font:400 clamp(28px,6vw,44px)/1 'Young Serif',Georgia,serif}.stats span{font-size:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:14px 0;border-top:1px solid var(--line);align-items:end}.g>.nm{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}
+.tabl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.tabl svg{width:150px;margin:auto;display:block}
+ol{padding-left:22px;margin:0;display:grid;gap:22px}ol>li>*+*{margin-top:10px}
+</style></head><body>
+<div id="app"><div class="band"><div class="in" style="padding-block:34px"><h1>Wedding invitation studio</h1><p>Opening your studio…</p></div></div></div>
+<script src="invite.js"></script><script src="host.js"></script><script src="app.js"></script></body></html>
