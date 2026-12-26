@@ -18,4 +18,6 @@ Set these in Vercel under Settings > Environment Variables, then redeploy. Witho
 
 ## Add a design
 
+For a picture design, put a 1000 by 1950 JPEG in `public/art` and add an entry with `img` to `D` in `public/invite.js`. For a drawn design:
+
 In `public/invite.js`, add a drawing to `art` (400 by 800 SVG) and its colors and fonts to `D`, and add the fonts to `fonts`. Then add sample names to `SAMPLE` in `public/app.js`.

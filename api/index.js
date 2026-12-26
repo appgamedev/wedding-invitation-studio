@@ -1,7 +1,7 @@
 const crypto=require('crypto');
 const {Pool}=require('pg');
 const {makeInvite}=require('../public/invite.js');
-const I=makeInvite(),{esc}=I;
+const I=makeInvite('/art/'),{esc}=I;
 const PW=process.env.STUDIO_PASSWORD||'',URL_=process.env.DATABASE_URL||'';
 const live=()=>URL_&&PW.length>=12;
 let pool,setup;
@@ -28,7 +28,7 @@ async function rsvp(b){
 
 function page(w,id){const d={...w};for(const k of ['hostUrl','seats','id'])delete d[k];d.photos=(d.photos||[]).filter(p=>/^[0-9a-f]{32}$/.test(p)).map(p=>'/_blob/'+p);
  const t=`${d.p1} ${(I.L[d.lang]||I.L.en).and} ${d.p2}`;
- return `<!DOCTYPE html><html lang="${esc(d.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(I.say(I.when(d),d,{day:'numeric',month:'long',year:'numeric'}))}"><link rel="stylesheet" href="${esc(I.fonts)}"><style>html,body{height:100%;margin:0}#i{height:100vh;height:100dvh}${I.css}</style></head><body><div id="i"></div><script src="/invite.js"></script><script>{const I=makeInvite(),d=${JSON.stringify(d).replace(/</g,'\\u003c')},el=document.getElementById('i'),q=new URLSearchParams(location.search);
+ return `<!DOCTYPE html><html lang="${esc(d.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(I.say(I.when(d),d,{day:'numeric',month:'long',year:'numeric'}))}"><link rel="stylesheet" href="${esc(I.fonts)}"><style>html,body{height:100%;margin:0}#i{height:100vh;height:100dvh}${I.css}</style></head><body><div id="i"></div><script src="/invite.js"></script><script>{const I=makeInvite('/art/'),d=${JSON.stringify(d).replace(/</g,'\\u003c')},el=document.getElementById('i'),q=new URLSearchParams(location.search);
 el.innerHTML=I.html(d,{guest:(q.get('to')||'').slice(0,80)});
 I.wire(el,d,{send:async f=>{const r=await fetch('/api?r=rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,w:${JSON.stringify(id)},g:q.get('g')})});if(!r.ok)throw Error(r.status)}})}</script></body></html>`}
 
