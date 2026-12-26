@@ -50,7 +50,7 @@ marigold(){const m=(x,y,r,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFix
 const D={
 netela:{name:'Netela curtains',img:'netela.jpg',box:'62%',tib:['#a31f1a','#e0a526','#1f6b35'],disp:'Forum',wt:400,body:'Mulish',ink:'#fdf1da',bg:'#fdf7ea',ink2:'#3d0a18',accent:'#a31f1a',cover:'#33061a',env:'#fbf1dd'},
 tibeb:{name:'Tibeb drape',img:'tibeb.jpg',tib:['#b3201c','#d9a02c','#0f6240'],disp:'Marcellus',wt:400,body:'Mulish',ink:'#fdf1da',bg:'#fdf7ea',ink2:'#2b1118',accent:'#0f6240',cover:'#2a1015',env:'#fbf1dd'},
-gold:{name:'Golden kemis',img:'gold.jpg',box:'52%;padding:0 0 26%',tib:['#fffaf0','#b98a26','#d9b65c'],disp:'Pinyon Script',wt:400,body:'Jost',ink:'#fbe9c4',bg:'#fffaf0',ink2:'#3a2810',accent:'#d2a441',cover:'#1f140a',env:'#fff6e4'},
+gold:{name:'Golden kemis',img:'gold.jpg',box:'52%;padding:0 0 26%',tib:['#fffaf0','#b98a26','#d9b65c'],disp:'Cormorant Infant',nm:'Pinyon Script',wt:500,body:'Jost',ink:'#fbe9c4',bg:'#fffaf0',ink2:'#3a2810',accent:'#d2a441',cover:'#1f140a',env:'#fff6e4'},
 garden:{name:'Evening garden',disp:'Cormorant Infant',wt:500,body:'Mulish',ink:'#fff6ec',bg:'#fdf6ef',ink2:'#1c3a2d',accent:'#c8476a',cover:'#21503c',env:'#f6dcd8'},
 night:{name:'Moonlit bay',disp:'Bellefair',wt:400,body:'Mulish',ink:'#fffaf0',bg:'#0b2a3a',ink2:'#f7ece0',accent:'#f4bd9d',cover:'#06202f',env:'#1d6072'},
 riviera:{name:'Lemon coast',disp:'Yeseva One',wt:400,body:'Karla',ink:'#1c4fb5',bg:'#ffffff',ink2:'#173a80',accent:'#1c4fb5',cover:'#f7c927',env:'#fffdf4'},
@@ -68,8 +68,8 @@ const say=(x,d,o)=>x&&d.lang==='ti'?`${o.weekday?TD[x.getDay()]+'፣ ':''}${x.ge
 const eth=d=>{const x=d.eth&&when(d);if(!x)return'';const l=d.lang==='am'?'am':'en',p=Object.fromEntries(new Intl.DateTimeFormat(l+'-u-ca-ethiopic-nu-latn',{day:'numeric',month:d.lang==='ti'?'numeric':'long',year:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return d.lang==='ti'?`ብግእዝ፦ ${TM[p.month-1]} ${p.day}, ${p.year}`:`${p.month} ${p.day}, ${p.year} ${l==='am'?'ዓ.ም.':'E.C.'}`};
 const tib=([a,b,c],v)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${v?28:56}' height='${v?56:28}'><g ${v?"transform='matrix(0 1 1 0 0 0)'":''}><rect width='56' height='28' fill='${a}'/><path d='M0 1.5H56M0 26.5H56' stroke='${b}' stroke-width='3'/><path d='M0 5H56M0 23H56' stroke='${c}' stroke-width='1.6'/><path d='M28 6.5L38 14 28 21.5 18 14ZM0 6.5L10 14 0 21.5ZM56 6.5V21.5L46 14Z' fill='${b}'/><path d='M28 10L33.5 14 28 18 22.5 14Z' fill='${c}'/><path d='M14 7V10M14 18V21M42 7V10M42 18V21M11 14H17M39 14H45' stroke='${b}' stroke-width='2.4'/></g></svg>`).replace(/'/g,'%27')}")`;
 const link=u=>/^https:\/\/[^\s]+$/i.test(u||'')?u:null;
-const vars=d=>{const t=D[d.design]||D.garden,a=hex(d.accent)||t.accent;return `${t.tib?`--tib:${tib(t.tib)};--tibv:${tib(t.tib,1)};`.replace(/"/g,"'"):''}--disp:'${t.disp}','Noto Serif Ethiopic',Georgia,serif;--wt:${t.wt};--body:'${t.body}','Noto Sans Ethiopic',system-ui,sans-serif;--ink:${t.ink};--bg:${t.bg};--ink2:${t.ink2};--ac:${a};--onac:${on(a)};--cover:${t.cover};--oncover:${on(t.cover)};--env:${t.env};--onenv:${on(t.env)}`};
-const size=d=>(d.design==='gold'?.86:1)*Math.min(17,92/Math.max(5,...[d.p1,d.p2].map(x=>[...(x||'')].reduce((a,c)=>a+(c>'\u1200'&&c<'\u1400'?1.7:1),0))));
+const vars=d=>{const t=D[d.design]||D.garden,a=hex(d.accent)||t.accent;return `${t.tib?`--tib:${tib(t.tib)};--tibv:${tib(t.tib,1)};`.replace(/"/g,"'"):''}${t.nm?`--nm:'${t.nm}','Noto Serif Ethiopic',cursive;`:''}--disp:'${t.disp}','Noto Serif Ethiopic',Georgia,serif;--wt:${t.wt};--body:'${t.body}','Noto Sans Ethiopic',system-ui,sans-serif;--ink:${t.ink};--bg:${t.bg};--ink2:${t.ink2};--ac:${a};--onac:${on(a)};--cover:${t.cover};--oncover:${on(t.cover)};--env:${t.env};--onenv:${on(t.env)}`};
+const size=d=>(d.design!=='gold'?1:/[\u1200-\u13ff]/.test(d.p1+d.p2)?.86:1.3)*Math.min(17,92/Math.max(5,...[d.p1,d.p2].map(x=>[...(x||'')].reduce((a,c)=>a+(c>'\u1200'&&c<'\u1400'?1.7:1),0))));
 const init=d=>esc((d.p1||'A').trim()[0]||'A')+esc((d.p2||'B').trim()[0]||'B');
 
 const css=`
@@ -88,7 +88,7 @@ const css=`
 .cot .half{background:var(--tibv) repeat-y,repeating-linear-gradient(90deg,#d9cdb9 0,#fbf5e9 16px,#fffdf8 27px,#efe5d3 40px,#d9cdb9 54px)}.cot .l{background-position:right top,0 0;box-shadow:5px 0 18px #0006}.cot .r{background-position:left top,0 0;box-shadow:-5px 0 18px #0006}.cot .pull{outline:2px solid var(--ac);outline-offset:-9px}
 .hero>div{position:relative;width:72%;padding-top:4%}
 .hero p{margin:0;font-size:max(13px,4.2cqw)}
-.names{font:var(--wt) calc(var(--sz)*1cqw)/1.02 var(--disp);margin:.28em 0}
+.names{font:var(--wt) calc(var(--sz)*1cqw)/1.02 var(--nm,var(--disp));margin:.28em 0}
 .names i{display:block;font-style:normal;font-size:.5em;line-height:1.35}
 .sec{padding:52px 28px;text-align:center}
 .sec h2{font:var(--wt) 38px/1.1 var(--disp);margin:0 0 18px}
